@@ -22,7 +22,7 @@ export function About() {
             <h3>Craft</h3><p>{site.about.craft}</p>
             <div className="marquee"><div className="marquee__track">{[...craftTags, ...craftTags].map((tag, index) => <span key={`${tag}-${index}`}>{tag}</span>)}</div></div>
           </article>
-          <article className="card availability"><p><span className="pulse" aria-hidden="true" />Open to freelance</p><span>{site.availability}</span></article>
+          <article className="card availability"><p><span className="pulse" aria-hidden="true" />Professional inquiries</p><span>{site.availability}</span></article>
           <article className="card location"><div>{site.location.city}<br />{site.location.country}</div><small>{site.location.coordinates}</small></article>
           <article className="card mindset"><h3>Mindset</h3><p>{site.about.mindset}</p><div className="chips chips--left">{site.about.hobbies.map((hobby) => <span className="chip" key={hobby}>{hobby}</span>)}</div></article>
         </div>

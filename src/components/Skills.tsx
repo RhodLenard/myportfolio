@@ -5,8 +5,8 @@ export function Skills() {
     <section id="skills" aria-labelledby="skills-title">
       <div className="wrap">
         <p className="eyebrow">Capabilities</p>
-        <h2 id="skills-title">Web, software, and mobile skills</h2>
-        <p className="lead">A practical toolkit for designing, building, testing, and shipping complete digital products.</p>
+        <h2 id="skills-title">Full-stack development skills</h2>
+        <p className="lead">The tools and techniques behind my featured projects.</p>
         <div className="skill-groups">
           {skillGroups.map((group) => (
             <article className="skill-group" key={group.title}>

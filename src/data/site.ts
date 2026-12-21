@@ -2,7 +2,7 @@ export const site = {
   name: "Rhod Lenard",
   fullName: "Rhod Lenard Villanueva",
   initials: "RL",
-  role: "Software Developer — Web & Mobile",
+  role: "Full-Stack Software Developer",
   email: "villanuevarhodlenard@gmail.com",
   gmailComposeUrl:
     "https://mail.google.com/mail/u/0/?extsrc=mailto&url=mailto%3Avillanuevarhodlenard%40gmail.com",
@@ -11,36 +11,25 @@ export const site = {
     country: "Philippines",
     coordinates: "Available for remote collaboration",
   },
-  intro: "Crafting digital experiences where design meets innovation.",
-  availability: "Have a project in mind? Let’s bring it to life.",
+  intro: "I build web applications that help teams manage records, appointments, and day-to-day operations.",
+  availability: "Get in touch about a project, collaboration, or developer role.",
   about: {
     eyebrow: "About",
-    title: "Design sense, engineering habits.",
-    lead: "I'm a developer focused on building useful digital products across the web, software systems, and mobile experiences, where thoughtful design meets dependable engineering.",
-    portraitHint: "Hover to read more",
+    title: "Building software for everyday operations",
+    lead: "I’m Rhod Lenard Villanueva, a full-stack software developer in Quezon City. My work spans the interfaces people use and the databases that keep their records in order.",
+    portraitHint: "Explore my work",
     details: [
-      {
-        title: "Web development",
-        text: "Responsive, accessible websites and web applications built for speed, usability, and a consistent experience across browsers.",
-      },
-      {
-        title: "Software development",
-        text: "Maintainable applications, APIs, databases, and business logic designed around clear structure and reliable performance.",
-      },
-      {
-        title: "Mobile development",
-        text: "Mobile-first and cross-platform experiences with intuitive navigation, responsive interfaces, and practical offline-friendly features.",
-      },
+      { title: "Library systems", text: "Catalog reservations, QR borrowing requests, and visitor reporting." },
+      { title: "Clinic operations", text: "Appointment validation, billing, and dentist commission tracking." },
+      { title: "Campus services", text: "Role-specific dashboards, permissions, and appointment approvals." },
     ],
-    craft:
-      "I build complete digital products—from responsive interfaces and mobile experiences to backend services, databases, testing, and deployment.",
-    mindset:
-      "I approach web, software, and mobile development with the same priorities: understand the problem, keep the experience simple, and write code that can grow.",
-    hobbies: ["Web", "Software", "Mobile"],
+    craft: "I use React and TypeScript for interfaces and relational databases for the records behind them. My library system connects a Node.js API to MariaDB through Prisma.",
+    mindset: "I start with the people doing the work. A reader requesting a book and the librarian approving it need different views of the same record.",
+    hobbies: ["Interfaces", "APIs", "Databases"],
   },
   contact: {
-    title: "Let’s create something amazing.",
-    text: "Have a project in mind? Let’s discuss how we can bring your ideas to life with cutting-edge technology and creative design.",
+    title: "Get in touch",
+    text: "Have a project or a developer role in mind? Tell me about your team and what you’re working on.",
   },
   social: {
     facebook: "https://www.facebook.com/rhodlenard.delasnieves",
@@ -56,42 +45,26 @@ export const navigation = [
   { label: "About", id: "about" },
   { label: "Projects", id: "projects" },
   { label: "Skills", id: "skills" },
-  { label: "Other", id: "other" },
+  { label: "Education", id: "other" },
 ] as const;
 
-export const craftTags = [
-  "HTML",
-  "CSS",
-  "JavaScript",
-  "React",
-  "React Native",
-  "Expo",
-  "Next.js",
-  "TypeScript",
-  "Tailwind CSS",
-  "Node.js",
-  "PostgreSQL",
-  "Docker",
-  "AWS",
-  "Git",
-  "Vercel",
-];
+export const craftTags = ["React", "TypeScript", "Tailwind CSS", "Node.js", "Express", "Prisma", "MariaDB", "Supabase", "PostgreSQL"];
 
 export const exploreCards = [
   {
-    title: "Guestbook",
-    text: "A place for visitors to leave notes and share feedback.",
-    status: "Coming soon",
+    title: "BS in Computer Science",
+    text: "NBS College, Quezon City",
+    status: "August 2023–present",
   },
   {
-    title: "Achievements",
-    text: "Certificates, milestones, awards, and learning progress.",
-    status: "Coming soon",
+    title: "Academic honors",
+    text: "President’s Lister in year 2, semester 1 and year 3, semester 2. Dean’s Lister in year 1, semester 2 and year 3, semester 1.",
+    status: "NBS College",
   },
   {
-    title: "My links",
-    text: "Connect with me on Facebook, Instagram, LinkedIn, and GitHub.",
+    title: "Professional profiles",
+    text: "Find my code on GitHub and connect with me on LinkedIn.",
     href: "#social-links",
-    action: "View social links ↓",
+    action: "View profiles ↓",
   },
 ] as const;

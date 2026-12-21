@@ -3,59 +3,78 @@ export type Project = {
   title: string
   description: string
   tags: string[]
-  link: string
-  linkLabel: string
+  link?: string
+  linkLabel?: string
   livePreview?: string
   colors: [string, string]
 }
 
-const sourceProjectLink = 'https://rhodlenard.me/#projects'
-
 export const projects: Project[] = [
   {
-    type: 'Web Development',
-    title: 'QDCJ Business Consultancy',
-    description: 'A responsive business website for an accounting and consultancy firm, presenting professional services, industry expertise, resources, team information, and consultation options.',
-    tags: ['React', 'Vite', 'Responsive Design', 'Business Website'],
-    link: 'https://accfirm.vercel.app/',
-    linkLabel: 'View live site',
-    livePreview: 'https://accfirm.vercel.app/',
-    colors: ['#1f4e68', '#d1a85c'],
+    "type": "Capstone project",
+    "title": "NBS College Library System",
+    "description": "I built a circulation workflow that lets readers reserve a book and submit a QR borrowing request for staff approval. A visitor kiosk records entries and generates reports for library staff.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "MariaDB"
+    ],
+    "colors": [
+      "#365b51",
+      "#88a789"
+    ]
   },
   {
-    type: 'Web Development',
-    title: 'AI-Powered Analytics Dashboard',
-    description: 'A responsive analytics platform that turns complex data into clear visual insights, with accessible navigation and fast client-side interactions.',
-    tags: ['React', 'TypeScript', 'D3.js', 'Responsive UI'],
-    link: sourceProjectLink,
-    linkLabel: 'View project',
-    colors: ['#d97757', '#e9a67f'],
+    "type": "Personal project",
+    "title": "Dental Clinic Management System",
+    "description": "I built a clinic application for patient records, appointments, and billing. The scheduler checks for a 20-minute gap between appointments, and the billing workflow tracks payments and dentist commissions.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Zustand",
+      "Supabase",
+      "PostgreSQL"
+    ],
+    "colors": [
+      "#43678b",
+      "#91b9c5"
+    ]
   },
   {
-    type: 'Software Development',
-    title: 'Real-time Collaboration Tool',
-    description: 'A structured collaboration system with live updates, comments, persistent data, and reusable services designed for maintainability.',
-    tags: ['Node.js', 'WebSockets', 'PostgreSQL', 'REST API'],
-    link: sourceProjectLink,
-    linkLabel: 'View project',
-    colors: ['#6b7bd9', '#a7b0f0'],
+    "type": "Academic project",
+    "title": "NBS College Student Information Portal",
+    "description": "I developed role-specific dashboards for students, faculty, and administrators. Students can view schedules and request appointments, while authorized staff review requests and inspect the audit log.",
+    "tags": [
+      "React",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "PostgreSQL"
+    ],
+    "colors": [
+      "#685685",
+      "#b197bb"
+    ]
   },
   {
-    type: 'Mobile Development',
-    title: 'Mobile Commerce Experience',
-    description: 'A cross-platform shopping experience designed for touch, simple navigation, secure account flows, and reliable performance on mobile devices.',
-    tags: ['React Native', 'Expo', 'Mobile UI', 'Firebase'],
-    link: sourceProjectLink,
-    linkLabel: 'View project',
-    colors: ['#4c9b82', '#8fd0b7'],
-  },
-  {
-    type: 'UI Engineering',
-    title: 'Motion Design System',
-    description: 'A reusable component library connecting product design with web and mobile implementation through shared patterns and accessible interactions.',
-    tags: ['React', 'Storybook', 'Motion', 'Accessibility'],
-    link: sourceProjectLink,
-    linkLabel: 'View project',
-    colors: ['#b4658f', '#e2a3c4'],
-  },
+    "type": "Business website",
+    "title": "QDCJ Business Management Consultancy Website",
+    "description": "I built a responsive site where clients can explore accounting and tax services, search downloadable guides, and send a consultation inquiry.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "DOMPurify"
+    ],
+    "colors": [
+      "#1f4e68",
+      "#d1a85c"
+    ],
+    "link": "https://accfirm.vercel.app/",
+    "linkLabel": "View live site",
+    "livePreview": "https://accfirm.vercel.app/"
+  }
 ]

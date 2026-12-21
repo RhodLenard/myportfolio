@@ -6,23 +6,40 @@ export type SkillGroup = {
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: 'Web development',
-    description: 'Responsive interfaces and full-stack web applications built for accessibility, performance, and maintainability.',
-    skills: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Accessibility'],
+    "title": "Web interfaces",
+    "description": "The QDCJ website pairs searchable resource guides with responsive service pages.",
+    "skills": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS"
+    ]
   },
   {
-    title: 'Software development',
-    description: 'Application architecture, backend services, databases, authentication, testing, and dependable development workflows.',
-    skills: ['Node.js', 'Express.js', 'REST APIs', 'PostgreSQL', 'Prisma', 'Redis', 'JWT', 'Jest', 'Git'],
+    "title": "APIs and permissions",
+    "description": "The campus portal routes appointment requests to staff with the right permissions.",
+    "skills": [
+      "Node.js",
+      "Express",
+      "Role-based access"
+    ]
   },
   {
-    title: 'Mobile development',
-    description: 'Touch-friendly, cross-platform experiences with responsive layouts and integrations for modern mobile products.',
-    skills: ['React Native', 'Expo', 'Mobile UI', 'Firebase', 'Push Notifications', 'Offline Support', 'PWA'],
+    "title": "Relational databases",
+    "description": "The library stores circulation records in MariaDB. The clinic uses Supabase for patient and billing records.",
+    "skills": [
+      "Prisma",
+      "MariaDB",
+      "Supabase",
+      "PostgreSQL"
+    ]
   },
   {
-    title: 'Tools and deployment',
-    description: 'Tools used to design, test, automate, and ship reliable products from idea to production.',
-    skills: ['Figma', 'Docker', 'GitHub Actions', 'Vercel', 'AWS', 'Cypress', 'React Testing Library'],
-  },
+    "title": "Application workflows",
+    "description": "The clinic checks appointment spacing and tracks payments and commissions.",
+    "skills": [
+      "Zustand",
+      "Form validation",
+      "Billing workflows"
+    ]
+  }
 ]

@@ -19,6 +19,8 @@ npm run preview
 
 ## Edit the content
 
+Track completed work and upcoming changes in the [CV and portfolio update checklist](docs/portfolio-update.md).
+
 All portfolio copy and links live in `src/data`:
 
 - `site.ts` — name, role, contact details, location/timezone, about copy, navigation, social links, and explore cards
@@ -41,4 +43,4 @@ Import the repository in Netlify and use:
 - Build command: `npm run build`
 - Publish directory: `dist`
 
-No redirect configuration is required because this portfolio uses anchor navigation rather than client-side routes. The three “More to explore” links are placeholders; replace them in `src/data/site.ts` when those pages exist.
+No redirect configuration is required because this portfolio uses anchor navigation rather than client-side routes.

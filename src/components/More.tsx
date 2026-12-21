@@ -20,9 +20,7 @@ export function More() {
   return (
     <section id="other" aria-labelledby="other-title">
       <div className="wrap">
-        <p className="eyebrow">More</p>
-        <h2 id="other-title">More to explore</h2>
-        <p className="lead">A few more ways to follow my work and progress.</p>
+        <h2 id="other-title">Education and honors</h2>
         <div className="more">
           {exploreCards.map((card) => 'href' in card ? (
             <a className="more-card" href={card.href} key={card.title} onClick={replaySocialHighlight}>
@@ -31,7 +29,7 @@ export function More() {
               <em>{card.action}</em>
             </a>
           ) : (
-            <article className="more-card more-card--soon" key={card.title}>
+            <article className="more-card" key={card.title}>
               <span className="more-card__status">{card.status}</span>
               <h3>{card.title}</h3>
               <p>{card.text}</p>
