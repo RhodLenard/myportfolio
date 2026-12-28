@@ -1,4 +1,5 @@
 import { FormEvent, useState } from 'react'
+import { HeroScroll } from './ScrollEffects'
 import { answers, fallbackAnswer } from '../data/answers'
 import { site } from '../data/site'
 
@@ -19,13 +20,13 @@ export function Hero({ ready }: HeroProps) {
   }
 
   return (
-    <header className={`hero${ready ? ' hero--ready' : ''}`} id="home">
-      <div className="wrap hero__inner">
+    <header className="hero" id="home">
+      <HeroScroll ready={ready}>
         <p className="hero__hello">Hi, I&apos;m</p>
         <h1 className="hero__name" aria-label={site.name}>
           {Array.from(site.name).map((letter, index) => letter === ' '
             ? <span className="hero__space" key={index} />
-            : <span key={`${letter}-${index}`} style={{ animationDelay: `${index * 70}ms` }}>{letter}</span>)}
+            : <span key={`${letter}-${index}`}>{letter}</span>)}
         </h1>
         <p className="hero__role">
           {site.role}
@@ -44,7 +45,7 @@ export function Hero({ ready }: HeroProps) {
           {reply && <p className="ask__reply" role="status">{reply}</p>}
         </div>
         <a className="hero__scroll" href="#about">Scroll to explore <span aria-hidden="true">↓</span></a>
-      </div>
+      </HeroScroll>
     </header>
   )
 }

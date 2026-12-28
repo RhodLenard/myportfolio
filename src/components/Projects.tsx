@@ -1,11 +1,14 @@
+import { StackedProjects } from './ScrollEffects'
 import { projects } from '../data/projects'
 
 export function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-title">
       <div className="wrap">
-        <p className="eyebrow">Portfolio</p><h2 id="projects-title">Featured projects</h2><p className="lead">Applications for libraries, clinics, and campus teams, alongside a public website for an accounting consultancy.</p>
-        <div>
+        <header data-scroll-reveal>
+          <p className="eyebrow">Portfolio</p><h2 id="projects-title">Featured projects</h2><p className="lead">Applications for libraries, clinics, and campus teams, alongside a public website for an accounting consultancy.</p>
+        </header>
+        <StackedProjects>
           {projects.map((project, index) => {
             const initials = project.title.split(' ').map((word) => word[0]).join('')
             return <article className="project" key={project.title}>
@@ -19,7 +22,7 @@ export function Projects() {
               )}
             </article>
           })}
-        </div>
+        </StackedProjects>
       </div>
     </section>
   )

@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react'
 import { site } from '../data/site'
+import { ContactZoom } from './ScrollEffects'
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error'
 
@@ -43,7 +44,7 @@ export function Contact() {
 
   return (
     <section className="contact" id="contact" aria-labelledby="contact-title">
-      <div className="wrap">
+      <ContactZoom>
         <p className="eyebrow">Contact</p>
         <h2 id="contact-title">{site.contact.title}</h2>
         <p className="lead">{site.contact.text}</p>
@@ -78,7 +79,7 @@ export function Contact() {
             </p>
           </div>
         </form>
-      </div>
+      </ContactZoom>
     </section>
   )
 }

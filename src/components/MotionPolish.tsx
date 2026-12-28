@@ -1,16 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-const revealSelector = [
-  'section .eyebrow',
-  'section h2',
-  'section .lead',
-  '.card',
-  '.project',
-  '.skill-group',
-  '.skills span',
-  '.more-card',
-  '.contact-form',
-].join(',')
+import { useReducedMotion } from '../hooks/useReducedMotion'
 
 const tiltSelector = '.project__preview, .card, .skill-group, .more-card'
 const magneticSelector = '.button, .ask__send'
@@ -18,9 +8,9 @@ const magneticSelector = '.button, .ask__send'
 export function MotionPolish() {
   const progressRef = useRef<HTMLDivElement>(null)
 
+  const reducedMotion = useReducedMotion()
+
   useEffect(() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const coarsePointer = window.matchMedia('(pointer: coarse)').matches
     let scrollFrame = 0
 
     const updateProgress = () => {
@@ -47,25 +37,16 @@ export function MotionPolish() {
       }
     }
 
-    const revealElements = Array.from(document.querySelectorAll<HTMLElement>(revealSelector))
+    const revealElements = document.querySelectorAll<HTMLElement>('[data-scroll-reveal]')
     const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return
-        const element = entry.target as HTMLElement
-        revealObserver.unobserve(element)
-        element.classList.add('motion-reveal--visible')
-      })
-    }, {
-      threshold: coarsePointer ? 0.01 : 0.12,
-      rootMargin: coarsePointer ? '0px 0px 20% 0px' : '0px 0px -6% 0px',
-    })
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('motion-reveal')
+        revealObserver.unobserve(entry.target)
+      }
+    }, { rootMargin: '0px 0px -24px 0px' })
 
-    revealElements.forEach((element) => {
-      const siblings = element.parentElement ? Array.from(element.parentElement.children) : []
-      element.style.setProperty('--reveal-delay', `${Math.min(siblings.indexOf(element), 8) * 60}ms`)
-      element.classList.add('motion-reveal')
-      revealObserver.observe(element)
-    })
+    revealElements.forEach((element) => revealObserver.observe(element))
 
     const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
     const tiltCleanups: Array<() => void> = []
@@ -140,17 +121,14 @@ export function MotionPolish() {
       window.removeEventListener('scroll', handleScroll)
       window.removeEventListener('resize', handleScroll)
       revealObserver.disconnect()
-      revealElements.forEach((element) => {
-        element.classList.remove('motion-reveal', 'motion-reveal--visible')
-        element.style.removeProperty('--reveal-delay')
-      })
+      revealElements.forEach((element) => element.classList.remove('motion-reveal'))
       tiltCleanups.forEach((cleanup) => cleanup())
       magneticElements.forEach((element) => {
         element.classList.remove('motion-magnetic')
         element.style.removeProperty('transform')
       })
     }
-  }, [])
+  }, [reducedMotion])
 
   return <div className="scroll-progress" ref={progressRef} aria-hidden="true" />
 }

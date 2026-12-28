@@ -58,7 +58,13 @@ export const exploreCards = [
   },
   {
     title: "Academic honors",
-    text: "President’s Lister in year 2, semester 1 and year 3, semester 2. Dean’s Lister in year 1, semester 2 and year 3, semester 1.",
+    honors: [
+      ["Year 4, semester 1", "President’s Lister"],
+      ["Year 3, semester 2", "President’s Lister"],
+      ["Year 3, semester 1", "Dean’s Lister"],
+      ["Year 2, semester 1", "President’s Lister"],
+      ["Year 1, semester 2", "Dean’s Lister"],
+    ],
     status: "NBS College",
   },
   {

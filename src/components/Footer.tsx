@@ -26,7 +26,7 @@ const socialLinks = [
 export function Footer() {
   return (
     <footer id="social-links">
-      <div className="wrap footer__inner">
+      <div className="wrap footer__inner" data-scroll-reveal>
         <span>© {site.year} {site.fullName}</span>
         <div className="footer__links" aria-label="Social profiles">
           {socialLinks.map((social) => (

@@ -1,4 +1,5 @@
 import { skillGroups } from '../data/skills'
+import { ScrollCards, ScrollDivider } from './ScrollEffects'
 
 export function Skills() {
   return (
@@ -7,7 +8,8 @@ export function Skills() {
         <p className="eyebrow">Capabilities</p>
         <h2 id="skills-title">Full-stack development skills</h2>
         <p className="lead">The tools and techniques behind my featured projects.</p>
-        <div className="skill-groups">
+        <ScrollDivider />
+        <ScrollCards kind="skills">
           {skillGroups.map((group) => (
             <article className="skill-group" key={group.title}>
               <h3>{group.title}</h3>
@@ -17,7 +19,7 @@ export function Skills() {
               </div>
             </article>
           ))}
-        </div>
+        </ScrollCards>
       </div>
     </section>
   )

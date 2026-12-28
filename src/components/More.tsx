@@ -1,4 +1,5 @@
 import { exploreCards } from '../data/site'
+import { ScrollCards, ScrollDivider } from './ScrollEffects'
 
 export function More() {
   const replaySocialHighlight = () => {
@@ -21,13 +22,27 @@ export function More() {
     <section id="other" aria-labelledby="other-title">
       <div className="wrap">
         <h2 id="other-title">Education and honors</h2>
-        <div className="more">
+        <ScrollDivider />
+        <ScrollCards kind="education">
           {exploreCards.map((card) => 'href' in card ? (
             <a className="more-card" href={card.href} key={card.title} onClick={replaySocialHighlight}>
               <h3>{card.title}</h3>
               <p>{card.text}</p>
               <em>{card.action}</em>
             </a>
+          ) : 'honors' in card ? (
+            <article className="more-card" key={card.title}>
+              <span className="more-card__status">{card.status}</span>
+              <h3>{card.title}</h3>
+              <dl className="academic-honors">
+                {card.honors.map(([semester, award]) => (
+                  <div key={semester}>
+                    <dt>{semester}</dt>
+                    <dd className={award === 'President’s Lister' ? 'president-honor' : undefined}>{award}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
           ) : (
             <article className="more-card" key={card.title}>
               <span className="more-card__status">{card.status}</span>
@@ -35,7 +50,7 @@ export function More() {
               <p>{card.text}</p>
             </article>
           ))}
-        </div>
+        </ScrollCards>
       </div>
     </section>
   )
