@@ -14,7 +14,7 @@ Present Rhod Lenard Villanueva as a full-stack software developer. Help prospect
 - [x] Updated the homepage, About section, and contact copy to introduce Rhod as a Full-Stack Software Developer and invite professional inquiries.
 - [x] Added the BS in Computer Science program at NBS College and the semesters in which Rhod earned President’s Lister and Dean’s Lister honors.
 - [x] Connected skills to examples from library circulation, clinic billing, campus appointments, and the consultancy website.
-- [x] Added a [one-page public CV](../public/rhod-lenard-villanueva-cv.pdf) and a homepage download link. The public copy includes professional contact details.
+- [x] Linked the homepage download to the [original CV](../public/rhod-lenard-villanueva-cv.pdf).
 - [x] Updated the homepage Q&A, page title, description, and social preview.
 - [x] Passed lint and the production build. Checked the built site in Chrome at 1440 px and 390 px, including horizontal overflow, the project cards, education, Q&A, and opening the downloaded PDF. The QDCJ site returned HTTP 200.
 
