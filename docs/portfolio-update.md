@@ -18,6 +18,14 @@ Present Rhod Lenard Villanueva as a full-stack software developer. Help prospect
 - [x] Updated the homepage Q&A, page title, description, and social preview.
 - [x] Passed lint and the production build. Checked the built site in Chrome at 1440 px and 390 px, including horizontal overflow, the project cards, education, Q&A, and opening the downloaded PDF. The QDCJ site returned HTTP 200.
 
+### Scroll animations and academic honors · 2026-12-28
+
+- [x] Added a scroll-linked fade and scale to the hero and a word-by-word reveal to the About text.
+- [x] Made project rows transparent so the existing background shows through. The rows stack on desktop and use the normal layout on mobile, in short viewports where the cards would not fit, and when reduced motion is enabled.
+- [x] Added alternating entrances for Skills cards on desktop, upward entrances for Skills on mobile and Education on all screen sizes, and a gentle zoom for Contact.
+- [x] Formatted Academic honors as five semester rows, newest first. Added the Year 4, semester 1 President’s Lister award and kept the NBS College badge above the title.
+- [x] Checked scroll behavior in Chrome at desktop and mobile widths, including reduced motion. Lint and the production build passed before merge.
+
 ## Release status
 
-The update has been verified locally. Deployment is pending.
+Merged the animations and honors update into `main` in [commit `b30bcf0`](https://github.com/RhodLenard/myportfolio/commit/b30bcf0ae6af08740c4caddf7bff310e89ea2561). Production deployment has not been verified.
