@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react'
 import { site } from '../data/site'
 import { ContactZoom } from './ScrollEffects'
+import { track } from '../analytics'
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error'
 
@@ -35,6 +36,7 @@ export function Contact() {
       })
 
       if (!response.ok) throw new Error('Unable to send message')
+      track('generate_lead')
       setStatus('success')
       form.reset()
     } catch {

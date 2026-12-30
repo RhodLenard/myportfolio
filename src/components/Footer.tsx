@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { analyticsAvailable, savedChoice, setChoice } from '../analytics'
 import { site } from '../data/site'
 
 const socialLinks = [
@@ -24,10 +26,21 @@ const socialLinks = [
 ] as const
 
 export function Footer() {
+  const [showChoice, setShowChoice] = useState(() => analyticsAvailable && !savedChoice())
+  function choose(choice: 'allow' | 'decline') {
+    setChoice(choice)
+    setShowChoice(false)
+  }
   return (
     <footer id="social-links">
+      {showChoice && <aside className="analytics-choice" aria-label="Analytics preferences">
+        <span>Allow Google Analytics cookies to measure visits and see which projects people explore?</span>
+        <button onClick={() => choose('decline')}>Decline</button>
+        <button onClick={() => choose('allow')}>Allow</button>
+      </aside>}
       <div className="wrap footer__inner" data-scroll-reveal>
         <span>© {site.year} {site.fullName}</span>
+        {analyticsAvailable && <button className="analytics-settings" onClick={() => setShowChoice(true)}>Analytics preferences</button>}
         <div className="footer__links" aria-label="Social profiles">
           {socialLinks.map((social) => (
             <a key={social.label} href={social.href} target="_blank" rel="noreferrer" aria-label={`Visit ${site.fullName} on ${social.label}`} title={social.label}>

@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { track } from '../analytics'
 
 export default function ProjectMedia({ folder, slides, title }: { folder: string, slides: string[], title: string }) {
   const dialog = useRef<HTMLDialogElement>(null)
@@ -6,6 +7,7 @@ export default function ProjectMedia({ folder, slides, title }: { folder: string
   function open(position: number) {
     setIndex(position)
     dialog.current?.showModal()
+    track(position === -1 ? 'project_video_open' : 'project_gallery_open', title)
   }
   function move(step: number) {
     setIndex(current => current === null || current < 0 ? current : (current + step + slides.length) % slides.length)

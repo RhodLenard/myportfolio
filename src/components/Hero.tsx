@@ -2,6 +2,7 @@ import { FormEvent, useState } from 'react'
 import { HeroScroll } from './ScrollEffects'
 import { answers, fallbackAnswer } from '../data/answers'
 import { site } from '../data/site'
+import { track } from '../analytics'
 
 type HeroProps = { ready: boolean }
 
@@ -40,7 +41,7 @@ export function Hero({ ready }: HeroProps) {
           </form>
           <div className="chips" aria-label="Suggested destinations">
             <a className="chip" href="#projects">Work</a><a className="chip" href="#about">About me</a><a className="chip" href="#skills">Skills</a><a className="chip" href="#contact">Contact</a>
-            <a className="chip" href="/rhod-lenard-villanueva-cv.pdf" download>Download CV</a>
+            <a className="chip" href="/rhod-lenard-villanueva-cv.pdf" download onClick={() => track('cv_download_click')}>Download CV</a>
           </div>
           {reply && <p className="ask__reply" role="status">{reply}</p>}
         </div>

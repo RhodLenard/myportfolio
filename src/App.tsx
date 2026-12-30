@@ -10,6 +10,7 @@ import { MotionPolish } from './components/MotionPolish'
 import { Navbar } from './components/Navbar'
 import { Projects } from './components/Projects'
 import { Skills } from './components/Skills'
+import { track } from './analytics'
 
 export default function App() {
   const [ready, setReady] = useState(false)
@@ -26,6 +27,7 @@ export default function App() {
 
       const section = document.querySelector(hash)
       if (!section) return
+      if (hash === '#contact') track('contact_click')
 
       event.preventDefault()
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
