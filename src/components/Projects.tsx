@@ -19,12 +19,12 @@ export function Projects() {
                 <div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 {project.link && <div className="project-actions">
                   <a className="project__link" href={project.link} target="_blank" rel="noreferrer">{project.linkLabel} <span aria-hidden="true">→</span></a>
-                  {project.media && <ProjectMedia {...project.media} />}
+                  {project.media && <ProjectMedia {...project.media} title={project.title} />}
                 </div>}
               </div>
               {project.media ? (
                 <a className="project__preview project__preview--live" href={project.link} target="_blank" rel="noreferrer">
-                  <img loading="lazy" src={project.media.folder + '4.png'} alt={`Open ${project.title} demo`} />
+                  <img loading="lazy" src={project.media.folder + project.media.cover + '.png'} alt={`Open ${project.title} demo`} />
                 </a>
               ) : project.livePreview ? (
                 <a className="project__preview project__preview--live" href={project.link} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} live site`}>

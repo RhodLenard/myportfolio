@@ -1,0 +1,1 @@
+import{r,j as s}from"./vendor-B4Lmo-tP.js";const m=r.forwardRef(({className:a="",...e},t)=>s.jsx("label",{ref:t,className:`text-sm font-medium text-gray-700 ${a}`,...e}));m.displayName="Label";export{m as L};

@@ -6,7 +6,7 @@ export type Project = {
   link?: string
   linkLabel?: string
   livePreview?: string
-  media?: { folder: string, slides: string[] }
+  media?: { folder: string, slides: string[], cover: number }
   colors: [string, string]
 }
 
@@ -18,6 +18,7 @@ export const projects: Project[] = [
     "linkLabel": "Live demo",
     "media": {
       "folder": "/library-media/",
+      "cover": 4,
       "slides": ["Choose a role", "Student dashboard", "Browse the catalog", "Staff dashboard", "Review borrowing requests", "Loan receipt", "Library reports", "Public catalog"]
     },
     "description": "I built a circulation workflow that lets readers reserve a book and submit a QR borrowing request for staff approval. A visitor kiosk records entries and generates reports for library staff.",
@@ -37,6 +38,13 @@ export const projects: Project[] = [
   {
     "type": "Personal project",
     "title": "Dental Clinic Management System",
+    "link": "/dcms-demo/",
+    "linkLabel": "Live demo",
+    "media": {
+      "folder": "/dcms-media/",
+      "cover": 1,
+      "slides": ["Clinic dashboard", "Patient directory", "Patient profile", "Appointment schedule", "20-minute scheduling check", "Dental records", "Payment and dentist commission", "Clinic reports", "Dark mode"]
+    },
     "description": "I built a clinic application for patient records, appointments, and billing. The scheduler checks for a 20-minute gap between appointments, and the billing workflow tracks payments and dentist commissions.",
     "tags": [
       "React",

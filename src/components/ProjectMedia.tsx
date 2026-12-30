@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 
-export default function ProjectMedia({ folder, slides }: { folder: string, slides: string[] }) {
+export default function ProjectMedia({ folder, slides, title }: { folder: string, slides: string[], title: string }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [index, setIndex] = useState<number | null>(null)
   function open(position: number) {
@@ -13,13 +13,13 @@ export default function ProjectMedia({ folder, slides }: { folder: string, slide
   return <>
     <button className="project__link" onClick={() => open(-1)}>Watch demo</button>
     <button className="project__link" onClick={() => open(0)}>Screenshots</button>
-    <dialog ref={dialog} className="project-media" aria-label="Project walkthrough" onClose={() => setIndex(null)}
+    <dialog ref={dialog} className="project-media" aria-label={title} onClose={() => setIndex(null)}
       onKeyDown={event => {
         if (event.key === 'ArrowRight') move(1)
         if (event.key === 'ArrowLeft') move(-1)
       }}>
       <div>
-        <strong aria-live="polite">{index === null || index < 0 ? 'Library walkthrough' : slides[index]}</strong>
+        <strong aria-live="polite">{index === null || index < 0 ? title : slides[index]}</strong>
         <button onClick={() => dialog.current?.close()}>Close ×</button>
       </div>
       {index === -1 && <video src={folder + 'tour.mp4'} autoPlay muted playsInline controls />}
