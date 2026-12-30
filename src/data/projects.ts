@@ -61,6 +61,13 @@ export const projects: Project[] = [
   {
     "type": "Academic project",
     "title": "NBS College Student Information Portal",
+    "link": "/student-portal-demo/",
+    "linkLabel": "Live demo",
+    "media": {
+      "folder": "/student-portal-media/",
+      "cover": 2,
+      "slides": ["Choose a role", "Student dashboard", "Weekly schedule", "Academic calendar", "Faculty directory", "Request a consultation", "Faculty dashboard", "Review appointment requests", "Administrator dashboard", "System logs"]
+    },
     "description": "I developed role-specific dashboards for students, faculty, and administrators. Students can view schedules and request appointments, while authorized staff review requests and inspect the audit log.",
     "tags": [
       "React",
