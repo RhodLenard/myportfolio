@@ -141,10 +141,7 @@ a.chip:hover { background: var(--chip); }
   width: auto;
   filter: drop-shadow(0 10px 14px #0002);
   transform-origin: bottom;
-  transition: transform .5s ease, filter .5s ease;
-}
-@media (hover: hover) {
-  .portrait:not(:hover, :focus-within) .portrait__photo { filter: grayscale(1) drop-shadow(0 10px 14px #0002); }
+  transition: transform .5s ease;
 }
 @media (prefers-reduced-motion: no-preference) {
   .portrait:is(:hover, :focus-within) .portrait__photo { transform: scale(1.025); }
