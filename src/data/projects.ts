@@ -6,6 +6,7 @@ export type Project = {
   link?: string
   linkLabel?: string
   livePreview?: string
+  media?: { folder: string, slides: string[] }
   colors: [string, string]
 }
 
@@ -13,6 +14,12 @@ export const projects: Project[] = [
   {
     "type": "Capstone project",
     "title": "NBS College Library System",
+    "link": "/library-demo/",
+    "linkLabel": "Live demo",
+    "media": {
+      "folder": "/library-media/",
+      "slides": ["Choose a role", "Student dashboard", "Browse the catalog", "Staff dashboard", "Review borrowing requests", "Loan receipt", "Library reports", "Public catalog"]
+    },
     "description": "I built a circulation workflow that lets readers reserve a book and submit a QR borrowing request for staff approval. A visitor kiosk records entries and generates reports for library staff.",
     "tags": [
       "React",

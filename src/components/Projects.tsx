@@ -1,5 +1,6 @@
 import { StackedProjects } from './ScrollEffects'
 import { projects } from '../data/projects'
+import ProjectMedia from './ProjectMedia'
 
 export function Projects() {
   return (
@@ -12,8 +13,20 @@ export function Projects() {
           {projects.map((project, index) => {
             const initials = project.title.split(' ').map((word) => word[0]).join('')
             return <article className="project" key={project.title}>
-              <div className="project__copy"><span className="project__number">{String(index + 1).padStart(2, '0')} · {project.type}</span><h3>{project.title}</h3><p>{project.description}</p><div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>{project.link && <a className="project__link" href={project.link} target="_blank" rel="noreferrer">{project.linkLabel} <span aria-hidden="true">→</span></a>}</div>
-              {project.livePreview ? (
+              <div className="project__copy">
+                <span className="project__number">{String(index + 1).padStart(2, '0')} · {project.type}</span>
+                <h3>{project.title}</h3><p>{project.description}</p>
+                <div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                {project.link && <div className="project-actions">
+                  <a className="project__link" href={project.link} target="_blank" rel="noreferrer">{project.linkLabel} <span aria-hidden="true">→</span></a>
+                  {project.media && <ProjectMedia {...project.media} />}
+                </div>}
+              </div>
+              {project.media ? (
+                <a className="project__preview project__preview--live" href={project.link} target="_blank" rel="noreferrer">
+                  <img loading="lazy" src={project.media.folder + '4.png'} alt={`Open ${project.title} demo`} />
+                </a>
+              ) : project.livePreview ? (
                 <a className="project__preview project__preview--live" href={project.link} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} live site`}>
                   <iframe src={project.livePreview} title={`Live preview of ${project.title}`} loading="lazy" tabIndex={-1} sandbox="allow-scripts allow-same-origin" />
                 </a>

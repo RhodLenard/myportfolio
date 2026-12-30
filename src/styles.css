@@ -167,6 +167,14 @@ a.chip:hover { background: var(--chip); }
 .tags span { padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .8125rem; }
 .project__link { color: var(--accent); font-weight: 500; text-decoration: none; }
 .project__link:hover { text-decoration: underline; }
+.project-actions { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+.project-actions button { background: transparent; cursor: pointer; border: 0; padding: 0; font: inherit; font-weight: 500; }
+.project__preview img { width: 100%; display: block; }
+.project-media { width: min(94vw, 1240px); max-height: 94dvh; margin: auto; padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.project-media::backdrop { background: rgba(0,0,0,.78); }
+.project-media > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; }
+.project-media button { color: var(--accent-soft); }
+.project-media img, .project-media video { display: block; width: 100%; max-height: 74dvh; object-fit: contain; background: #111; }
 .project__preview { display: grid; aspect-ratio: 16 / 10; overflow: hidden; place-items: center; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); transition: transform .35s; }
 .project__preview span { color: rgba(255, 255, 255, .92); font: 400 3.375rem 'Source Serif 4', Georgia, serif; }
 .project__preview--live { position: relative; cursor: pointer; text-decoration: none; }
