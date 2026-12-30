@@ -46,13 +46,16 @@ export function About() {
         <h2 id="about-title">{site.about.title}</h2>
         <ScrollText className="lead">{site.about.lead}</ScrollText>
         <div className="bento">
-          <button className={`card portrait${portraitOpen ? ' portrait--open' : ''}`} type="button" onClick={togglePortrait} aria-expanded={portraitOpen}>
-            <span className="portrait__initials">{site.initials}</span>
-            <span className="portrait__hint">{site.about.portraitHint}</span>
-            <span className="portrait__overlay">
+          <div className="card portrait">
+            <img className="portrait__photo" src="/rhod-portrait.webp" alt={site.fullName} width="900" height="900" loading="lazy" />
+            <button className="portrait__toggle" type="button" onClick={togglePortrait} aria-expanded={portraitOpen} aria-controls="portrait-details">
+              {portraitOpen ? 'Back to portrait' : site.about.portraitHint}
+              <span aria-hidden="true">{portraitOpen ? '×' : '+'}</span>
+            </button>
+            <div id="portrait-details" className="portrait__overlay" aria-hidden={!portraitOpen}>
               {site.about.details.map((detail) => <span className="portrait__detail" key={detail.title}><strong>{detail.title}</strong><span>{detail.text}</span></span>)}
-            </span>
-          </button>
+            </div>
+          </div>
           <article className="card craft">
             <h3>Craft</h3><ScrollText>{site.about.craft}</ScrollText>
             <div className="marquee"><div className="marquee__track">{[...craftTags, ...craftTags].map((tag, index) => <span key={`${tag}-${index}`}>{tag}</span>)}</div></div>
